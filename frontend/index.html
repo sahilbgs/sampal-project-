@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sample Project — Python + HTML + CSS + JS + React</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <span class="badge">Full-Stack Starter</span>
+        <h1>Sample Project</h1>
+        <p class="subtitle">
+          Powered by <strong>Python</strong>, <strong>HTML</strong>,
+          <strong>CSS</strong>, <strong>JavaScript</strong> &amp;
+          <strong>React</strong>.
+        </p>
+        <div class="status-pill" id="api-status">Checking backend…</div>
+      </header>
+
+      <section class="card">
+        <h2>Task Manager</h2>
+        <form id="task-form" class="task-form">
+          <input
+            id="task-input"
+            type="text"
+            placeholder="Add a new task…"
+            autocomplete="off"
+            required
+          />
+          <button type="submit">Add</button>
+        </form>
+        <ul id="task-list" class="task-list"></ul>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
