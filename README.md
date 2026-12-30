@@ -46,3 +46,12 @@ npm install
 npm run dev
 ```
 Open: `http://localhost:5173`
+
+### 3. Docker / Server Deployment
+Root `Dockerfile` automatically:
+1. Builds `react-app/` (`npm run build`)
+2. Runs `backend/app.py` on `$PORT` (default `6100`, `HOST=0.0.0.0`)
+3. Serves:
+   - `/` → React app (`react-dist/`)
+   - `/vanilla/` → HTML / CSS / JS frontend (`frontend/`)
+   - `/api/status`, `/api/tasks` → Python REST API

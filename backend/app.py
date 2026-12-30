@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import mimetypes
+import os
 import re
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -11,9 +12,11 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-HOST = "127.0.0.1"
-PORT = 8000
-FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+HOST = os.environ.get("HOST", "0.0.0.0")
+PORT = int(os.environ.get("PORT", "8000"))
+BASE_DIR = Path(__file__).resolve().parent.parent
+FRONTEND_DIR = BASE_DIR / "frontend"
+REACT_DIST_DIR = BASE_DIR / "react-dist"
 
 TASKS: list[dict[str, Any]] = [
     {"id": 1, "title": "Explore Python REST API", "done": True},
@@ -41,18 +44,43 @@ class AppHandler(BaseHTTPRequestHandler):
             return {}
         return json.loads(self.rfile.read(length).decode("utf-8"))
 
-    def _serve_static(self, rel_path: str) -> None:
-        target = (FRONTEND_DIR / (rel_path.lstrip("/") or "index.html")).resolve()
-        if not str(target).startswith(str(FRONTEND_DIR.resolve())) or not target.is_file():
+    def _serve_file(self, base_dir: Path, rel_path: str, spa_fallback: bool = False) -> None:
+        clean = rel_path.lstrip("/") or "index.html"
+        target = (base_dir / clean).resolve()
+        if not str(target).startswith(str(base_dir.resolve())):
             self._send_json(404, {"error": "Not found"})
             return
+        if not target.is_file():
+            if spa_fallback and (base_dir / "index.html").is_file():
+                target = (base_dir / "index.html").resolve()
+            else:
+                self._send_json(404, {"error": "Not found"})
+                return
         mime, _ = mimetypes.guess_type(str(target))
+        content_type = mime or "application/octet-stream"
+        if content_type.startswith(("text/", "application/javascript", "application/json")):
+            content_type += "; charset=utf-8"
         data = target.read_bytes()
         self.send_response(200)
-        self.send_header("Content-Type", f"{mime or 'application/octet-stream'}; charset=utf-8")
+        self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)
+
+    def _serve_static(self, rel_path: str) -> None:
+        if rel_path == "/vanilla":
+            self.send_response(301)
+            self.send_header("Location", "/vanilla/")
+            self.end_headers()
+            return
+        if rel_path.startswith("/vanilla/"):
+            sub = rel_path[len("/vanilla"):]
+            self._serve_file(FRONTEND_DIR, sub, spa_fallback=True)
+            return
+        if REACT_DIST_DIR.is_dir():
+            self._serve_file(REACT_DIST_DIR, rel_path, spa_fallback=True)
+            return
+        self._serve_file(FRONTEND_DIR, rel_path, spa_fallback=True)
 
     def do_OPTIONS(self) -> None:  # noqa: N802
         self._send_json(200, {"ok": True})
