@@ -1,57 +1,38 @@
-# Sample Project (`Python` + `HTML` + `CSS` + `JS` + `React`)
+# Horizon Drift 3D — Open World (`Python` + `React` + `Three.js`)
 
-Ek clean starter full-stack project jisme **Python backend**, **HTML/CSS/JS frontend**, aur **React (Vite) app** sab ek hi folder me organized hain.
+Ek playable 3D open-world driving game **Python** backend aur **React + Three.js** frontend me!
 
-## Folder Structure
+## Features
+- **Open-World City Grid:** Asphalt streets, lane markings, crosswalks, sidewalks, grass parks & central plaza fountain
+- **Animated Trees:** Wind-swaying stylized pine & oak trees lining streets & parks
+- **Animated Traffic Cars:** Autonomous AI cars with spinning wheels, headlights & taillights cruising in lanes
+- **Drivable 3D Sports Car:** Acceleration, steering, drift/handbrake (`Space`), nitro boost (`Shift`), brake lights, spinning/steering front wheels & boost exhaust particles
+- **Dynamic Day / Sunset / Night Cycle:** Auto-glowing streetlamps & building windows (`N` key)
+- **3 Camera Modes:** Chase, Close Sport & Drone Top-Down (`C` key)
+- **Live Mini-Map & HUD:** Speedometer (KM/H), Nitro meter, coins, distance, sound toggle (Web Audio engine hum + chime)
+- **Python Backend API:** Serves built game + `/api/status`, `/api/world`, `/api/scores` leaderboard
 
-```text
-sampal-project/
-├── backend/
-│   ├── app.py              # Python stdlib REST API + static frontend server
-│   └── requirements.txt
-├── frontend/
-│   ├── index.html          # HTML5 page
-│   ├── styles.css          # Modern dark CSS
-│   └── script.js           # Vanilla JS (API + localStorage fallback)
-└── react-app/
-    ├── index.html
-    ├── package.json
-    ├── vite.config.js      # Proxies /api to Python backend (:8000)
-    └── src/
-        ├── main.jsx
-        ├── App.jsx
-        └── index.css
-```
+## Controls
+- `W / A / S / D` or Arrow Keys — Drive & Steer
+- `Shift` — Nitro Boost
+- `Space` — Drift / Handbrake
+- `C` — Switch Camera
+- `N` — Day / Sunset / Night
+- `R` — Reset Car to Plaza
+- Touch buttons available automatically on mobile screens
 
-## Run Instructions
-
-### 1. Python Backend + HTML/CSS/JS Frontend (No pip install needed)
+## Run Locally
 ```bash
-python backend/app.py
-```
-Open: `http://localhost:8000`
-
-**API Endpoints:**
-- `GET /api/status` — Server status & stack info
-- `GET /api/tasks` — List tasks
-- `POST /api/tasks` — Add task (`{"title": "..."}`)
-- `PATCH /api/tasks/<id>` — Toggle task done status
-- `DELETE /api/tasks/<id>` — Delete task
-
-### 2. React App (Vite)
-Ek alag terminal me (Python server chalu rakhein):
-```bash
+# 1. Build React app
 cd react-app
 npm install
-npm run dev
-```
-Open: `http://localhost:5173`
+npm run build
 
-### 3. Docker / Server Deployment
-Root `Dockerfile` automatically:
-1. Builds `react-app/` (`npm run build`)
-2. Runs `backend/app.py` on `$PORT` (default `6100`, `HOST=0.0.0.0`)
-3. Serves:
-   - `/` → React app (`react-dist/`)
-   - `/vanilla/` → HTML / CSS / JS frontend (`frontend/`)
-   - `/api/status`, `/api/tasks` → Python REST API
+# 2. Start Python server
+cd ..
+python backend/app.py
+```
+Open: `http://localhost:6100`
+
+## Deploy (Docker)
+Root `Dockerfile` builds `react-app` and runs `backend/app.py` on `$PORT` (default `6100`).

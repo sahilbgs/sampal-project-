@@ -4,16 +4,17 @@ __pycache__/
 *.pyo
 .venv/
 venv/
-env/
+backend/scores.json
 
 # Node / React
 node_modules/
 dist/
+react-dist/
 dist-ssr/
 *.local
 npm-debug.log*
 
-# Environment & OS
+# Env & OS
 .env
 .env.*
 .DS_Store

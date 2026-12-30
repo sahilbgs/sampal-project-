@@ -1,2 +1,1 @@
-# No external packages required — backend/app.py uses Python standard library only.
-# Python 3.8+
+# Pure Python standard library only (Python 3.10+) — zero pip install needed.
